@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Règles globales migrées depuis le composant */
+html { scroll-behavior: smooth; }
+[id] { scroll-margin-top: 88px; }
+@media print {
+  header, footer, .print\:hidden, .fixed { display: none !important; }
+  a { text-decoration: none !important; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* Composants utilitaires pour un style cohérent */
+@layer components {
+  .btn {
+    @apply inline-flex items-center gap-2 px-3 py-2 rounded-xl text-xs transition focus:outline-none focus:ring-2 focus:ring-indigo-500/40 active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-900;
+  }
+  .btn-primary {
+    @apply bg-indigo-600 text-white hover:bg-indigo-700 shadow;
+  }
+  .btn-darkinvert {
+    @apply bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white shadow;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 bg-slate-100 dark:bg-slate-900 px-2 py-1 rounded-full text-xs;
+  }
+  .card {
+    @apply rounded-2xl border border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-950/40 backdrop-blur;
+  }
+  .card-hover {
+    @apply transition hover:-translate-y-0.5 hover:shadow-xl ring-1 ring-transparent hover:ring-indigo-400/30;
+  }
+  .section-title {
+    @apply text-2xl font-bold;
+  }
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 via-fuchsia-500 to-emerald-500;
+  }
+}
